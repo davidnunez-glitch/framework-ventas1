@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Framework de Ventas FP — David</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E0F13;
+    --bg2: #161820;
+    --bg3: #1E2028;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #F0F0F0;
+    --text2: #9A9BA8;
+    --text3: #5A5B66;
+    --alfonso: #4A9EFF;
+    --alfonso-bg: rgba(74,158,255,0.08);
+    --alfonso-border: rgba(74,158,255,0.2);
+    --jeremy: #FF9F4A;
+    --jeremy-bg: rgba(255,159,74,0.08);
+    --jeremy-border: rgba(255,159,74,0.2);
+    --cristian: #4AE5A0;
+    --cristian-bg: rgba(74,229,160,0.08);
+    --cristian-border: rgba(74,229,160,0.2);
+    --accent: #7B61FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 48px 24px 32px;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--alfonso);
+  }
+  .header-desc {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+  .experts-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .expert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .ep-alfonso { background: var(--alfonso-bg); border-color: var(--alfonso-border); color: var(--alfonso); }
+  .ep-jeremy  { background: var(--jeremy-bg);  border-color: var(--jeremy-border);  color: var(--jeremy);  }
+  .ep-cristian{ background: var(--cristian-bg);border-color: var(--cristian-border);color: var(--cristian);}
+  .expert-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* NAV PHASES */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,15,19,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text3);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-btn:hover { color: var(--text2); }
+  .nav-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* PHASE */
+  .phase { display: none; }
+  .phase.active { display: block; animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .phase-hero {
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border2);
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    opacity: .04;
+    background: currentColor;
+  }
+  .ph1-hero { background: linear-gradient(135deg, rgba(74,158,255,.06), var(--bg2)); color: var(--alfonso); }
+  .ph2-hero { background: linear-gradient(135deg, rgba(123,97,255,.06), var(--bg2)); color: var(--accent); }
+  .ph3-hero { background: linear-gradient(135deg, rgba(74,229,160,.06), var(--bg2)); color: var(--cristian); }
+  .ph4-hero { background: linear-gradient(135deg, rgba(255,159,74,.06), var(--bg2)); color: var(--jeremy); }
+  .ph5-hero { background: linear-gradient(135deg, rgba(255,80,80,.06), var(--bg2)); color: #FF6B6B; }
+
+  .phase-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .7;
+    margin-bottom: 8px;
+  }
+  .phase-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .phase-desc { font-size: 13px; color: var(--text2); max-width: 520px; line-height: 1.7; }
+  .phase-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .phase-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  /* EXPERT SECTION */
+  .expert-section {
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .expert-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    background: var(--bg2);
+    transition: background .15s;
+    user-select: none;
+  }
+  .expert-header:hover { background: var(--bg3); }
+  .expert-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    flex-shrink: 0;
+    border: 1px solid;
+  }
+  .av-a { background: var(--alfonso-bg); border-color: var(--alfonso-border); color: var(--alfonso); }
+  .av-j { background: var(--jeremy-bg);  border-color: var(--jeremy-border);  color: var(--jeremy);  }
+  .av-c { background: var(--cristian-bg);border-color: var(--cristian-border);color: var(--cristian);}
+  .expert-info { flex: 1; }
+  .expert-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .expert-style { font-size: 12px; color: var(--text3); margin-top: 1px; }
+  .chevron {
+    font-size: 12px;
+    color: var(--text3);
+    transition: transform .2s;
+    margin-left: auto;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  .expert-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+    background: var(--bg);
+  }
+  .expert-body.open { max-height: 1200px; }
+  .expert-body-inner { padding: 8px 0 4px; }
+
+  /* QUESTION */
+  .q-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-item:hover { background: rgba(255,255,255,.02); }
+  .q-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 1px solid;
+  }
+  .qn-a { background: var(--alfonso-bg); border-color: var(--alfonso-border); color: var(--alfonso); }
+  .qn-j { background: var(--jeremy-bg);  border-color: var(--jeremy-border);  color: var(--jeremy);  }
+  .qn-c { background: var(--cristian-bg);border-color: var(--cristian-border);color: var(--cristian);}
+  .q-content {}
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+  .q-why {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .q-why::before {
+    content: '→ ';
+    color: var(--text3);
+  }
+
+  /* TIP */
+  .expert-tip {
+    margin: 4px 20px 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text2);
+    border: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .expert-tip strong { color: var(--text); }
+  .tip-a { border-left: 3px solid var(--alfonso); }
+  .tip-j { border-left: 3px solid var(--jeremy); }
+  .tip-c { border-left: 3px solid var(--cristian); }
+
+  /* REGLA GENERAL */
+  .rule-box {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+  .rule-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .rule-list { list-style: none; }
+  .rule-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .rule-list li:last-child { border-bottom: none; }
+  .rule-list li::before {
+    content: '·';
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .rule-list li strong { color: var(--text); }
+
+  /* FOOTER */
+  .footer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    text-align: center;
+  }
+
+  /* NOTES */
+  .q-note {
+    margin-top: 8px;
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    resize: none;
+    min-height: 36px;
+    line-height: 1.5;
+    transition: border-color .15s, background .15s;
+    overflow: hidden;
+  }
+  .q-note::placeholder { color: var(--text3); }
+  .q-note:focus {
+    outline: none;
+    border-color: var(--border2);
+    background: rgba(255,255,255,0.05);
+  }
+  .q-note:not(:placeholder-shown) {
+    border-color: rgba(123,97,255,0.3);
+    background: rgba(123,97,255,0.04);
+  }
+
+  /* CONCLUSIONS */
+  .phase-conclusion {
+    margin-top: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .conclusion-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .conclusion-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(123,97,255,0.12);
+    border: 1px solid rgba(123,97,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .conclusion-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .conclusion-sub {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+  .conclusion-body { padding: 16px 20px; }
+  .conclusion-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    resize: none;
+    min-height: 80px;
+    line-height: 1.6;
+    transition: border-color .15s, background .15s;
+  }
+  .conclusion-textarea::placeholder { color: var(--text3); }
+  .conclusion-textarea:focus {
+    outline: none;
+    border-color: rgba(123,97,255,0.4);
+    background: rgba(123,97,255,0.04);
+  }
+  .conclusion-textarea:not(:placeholder-shown) {
+    border-color: rgba(123,97,255,0.3);
+    background: rgba(123,97,255,0.05);
+  }
+  .conclusion-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chip:hover {
+    background: rgba(123,97,255,0.1);
+    border-color: rgba(123,97,255,0.3);
+    color: var(--text);
+  }
+  .btn-clear {
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(255,80,80,0.06);
+    border: 1px solid rgba(255,80,80,0.15);
+    color: #FF6B6B;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-clear:hover {
+    background: rgba(255,80,80,0.12);
+    border-color: rgba(255,80,80,0.3);
+  }
+  .next-phase-hint {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(74,229,160,0.05);
+    border: 1px solid rgba(74,229,160,0.15);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--cristian);
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .next-phase-hint.show { display: flex; }
+
+  /* AI SUMMARY */
+  .ai-summary-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(123,97,255,0.15), rgba(74,158,255,0.1));
+    border: 1px solid rgba(123,97,255,0.3);
+    color: #A78BFA;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+  .ai-summary-btn:hover {
+    background: linear-gradient(135deg, rgba(123,97,255,0.25), rgba(74,158,255,0.15));
+    border-color: rgba(123,97,255,0.5);
+    color: #C4B5FD;
+  }
+  .ai-summary-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  .ai-summary-btn .btn-icon { font-size: 14px; }
+  .ai-summary-btn .spinner {
+    width: 12px; height: 12px;
+    border: 2px solid rgba(167,139,250,0.3);
+    border-top-color: #A78BFA;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .ai-summary-box {
+    display: none;
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(123,97,255,0.2);
+    background: rgba(123,97,255,0.05);
+  }
+  .ai-summary-box.show { display: block; animation: fadeIn .3s ease; }
+  .ai-summary-header {
+    padding: 10px 16px;
+    background: rgba(123,97,255,0.1);
+    border-bottom: 1px solid rgba(123,97,255,0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #A78BFA;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .ai-summary-content {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+  .ai-summary-content strong { color: #C4B5FD; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header { padding: 32px 16px 24px; }
+    .main { padding: 24px 16px 60px; }
+    .nav { padding: 0 16px; }
+    .nav-btn { padding: 12px 12px; font-size: 12px; }
+    .phase-hero { padding: 20px; }
+    .phase-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Herramienta de Ventas · Formación Profesional</div>
+  <h1>Framework de <em>Cualificación</em><br>para Leads Latinas</h1>
+  <p class="header-desc">5 fases · 3 estilos · 15 preguntas por fase. Usa 2-3 preguntas por fase según cómo vaya la conversación. Nunca el framework completo.</p>
+  <div class="experts-row">
+    <div class="expert-pill ep-alfonso"><div class="expert-dot"></div>Alfonso · España</div>
+    <div class="expert-pill ep-cristian"><div class="expert-dot"></div>Cristian · España</div>
+    <div class="expert-pill ep-jeremy"><div class="expert-dot"></div>Jeremy Minner · USA</div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('p1',this)">1 · Apertura</button>
+    <button class="nav-btn" onclick="show('p2',this)">2 · Dolor</button>
+    <button class="nav-btn" onclick="show('p3',this)">3 · Motivación</button>
+    <button class="nav-btn" onclick="show('p4',this)">4 · Objeciones</button>
+    <button class="nav-btn" onclick="show('p5',this)">5 · Cierre</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- REGLA GENERAL -->
+<div class="rule-box" id="rule-box">
+  <h3>Cómo usar este framework</h3>
+  <ul class="rule-list">
+    <li><strong>Orden de estilos:</strong> arranca con Cristian o Alfonso para abrir. Jeremy entra en objeciones y cierre, cuando ya tienes la confianza construida.</li>
+    <li><strong>Máximo 2-3 preguntas por fase.</strong> Es un menú, no un guión. Elige las que encajen con cómo va la conversación.</li>
+    <li><strong>Después de cada pregunta de presión, para.</strong> Silencio 2-3 segundos. Si el lead no responde, haz UNA pregunta. Nunca apiles argumentos.</li>
+    <li><strong>El momento emocional:</strong> cuando el lead dice algo cargado, para, no sigas. Pregunta más sobre eso antes de continuar.</li>
+    <li><strong>Con latinas específicamente:</strong> el "sí" verbal no es un sí de compra. Necesitas un micro-compromiso físico (DNI a mano, móvil cerca, tarjeta disponible) antes de considerar que está cerrada.</li>
+  </ul>
+</div>
+
+<!-- FASE 1 -->
+<div class="phase active" id="p1">
+  <div class="phase-hero ph1-hero">
+    <div class="phase-num">Fase 01</div>
+    <div class="phase-title">Apertura y permiso</div>
+    <div class="phase-desc">Que el lead baje la guardia, te dé permiso para preguntar y empiece a hablar. No vendas todavía. Escucha.</div>
+    <div class="phase-meta">
+      <span class="phase-tag">⏱ 2-3 minutos</span>
+      <span class="phase-tag">Objetivo: que hable ella primero</span>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-a">A</div>
+      <div class="expert-info">
+        <div class="expert-name">Alfonso</div>
+        <div class="expert-style">Cercano · pide permiso · crea confianza inmediata</div>
+      </div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="expert-body open">
+      <div class="expert-body-inner">
+        <div class="q-item"><div class="q-num qn-a">1</div><div class="q-content"><div class="q-text">"[Nombre], ¿es buen momento para hablar dos minutitos?"</div><div class="q-why">Pedir permiso con latinas es crítico. Si dice sí, ya se comprometió a escuchar. Si dice no, tienes un horario mejor que el siguiente intento en frío.</div></div></div>
+        <div class="q-item"><div class="q-num qn-a">2</div><div class="q-content"><div class="q-text">"Vi que te interesaste por [curso] — antes de contarte nada, cuéntame tú: ¿qué está pasando en tu vida que te hizo buscar esto ahora?"</div><div class="q-why">Invierte el orden. Que hable ella primero. Obtienes el contexto real sin gastar munición.</div></div></div>
+        <div class="q-item"><div class="q-num qn-a">3</div><div class="q-content"><div class="q-text">"¿Hace cuánto que estás pensando en esto, o fue algo más reciente?"</div><div class="q-why">Distingue lead tibio (pensó ayer) de lead maduro (lleva meses dando vueltas). Cambia cómo debes venderle.</div></div></div>
+        <div class="q-item"><div class="q-num qn-a">4</div><div class="q-content"><div class="q-text">"¿Tienes a alguien en tu entorno que haya hecho algo parecido, o eres la primera?"</div><div class="q-why">Si conoce a alguien con título, la venta es más fácil. Si es la primera, hay más miedo — necesitas más trabajo de confianza.</div></div></div>
+        <div class="q-item"><div class="q-num qn-a">5</div><div class="q-content"><div class="q-text">"¿Qué es lo primero que quieres saber?"</div><div class="q-why">Le das el control percibido. Ella siente que dirige. Tú obtienes su objeción principal gratis.</div></div></div>
+        <div class="expert-tip tip-a"><strong>Tip Alfonso:</strong> en apertura nunca hables más de 30 segundos seguidos. Lanza la pregunta y calla. El silencio es tuyo, no de ellas.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-j">J</div>
+      <div class="expert-info">
+        <div class="expert-name">Jeremy Minner</div>
+        <div class="expert-style">Directo · cualifica rápido · descarta si no hay fit</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body">
+      <div class="expert-body-inner">
+        <div class="q-item"><div class="q-num qn-j">1</div><div class="q-content"><div class="q-text">"¿Qué te llevó a dejar tus datos ayer? ¿Qué estabas buscando exactamente?"</div><div class="q-why">Va directo a la intención. No asume nada. Obliga al lead a articular por qué está ahí.</div></div></div>
+        <div class="q-item"><div class="q-num qn-j">2</div><div class="q-content"><div class="q-text">"¿Esto es algo que estás explorando o tienes ya una decisión bastante clara de que quieres avanzar?"</div><div class="q-why">Cualifica la temperatura del lead en 10 segundos. Si está explorando, el proceso es diferente.</div></div></div>
+        <div class="q-item"><div class="q-num qn-j">3</div><div class="q-content"><div class="q-text">"¿Has mirado otras opciones o solo la nuestra?"</div><div class="q-why">Si está comparando, tienes que saber con quién. Si solo mira la tuya, el umbral de cierre es más bajo.</div></div></div>
+        <div class="q-item"><div class="q-num qn-j">4</div><div class="q-content"><div class="q-text">"¿Tienes ya claro que quieres empezar este año, o todavía estás en modo información?"</div><div class="q-why">Fuerza al lead a posicionarse. Modo información = lead frío. Este año = lead activo.</div></div></div>
+        <div class="q-item"><div class="q-num qn-j">5</div><div class="q-content"><div class="q-text">"¿Quién más está involucrado en esta decisión — lo decides tú sola o lo hablas con alguien?"</div><div class="q-why">Detecta si hay pareja, familia u otra persona que pueda tumbar la venta después. Fundamental con latinas.</div></div></div>
+        <div class="expert-tip tip-j"><strong>Tip Jeremy:</strong> si el lead responde "solo estoy mirando" a las dos primeras preguntas, no sigas con el pitch completo. Cualifica primero si hay intención real.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-c">C</div>
+      <div class="expert-info">
+        <div class="expert-name">Cristian</div>
+        <div class="expert-style">Empático · construye historia · activa la emoción desde el inicio</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body">
+      <div class="expert-body-inner">
+        <div class="q-item"><div class="q-num qn-c">1</div><div class="q-content"><div class="q-text">"¿Cómo estás hoy? ¿Cómo va el [día de la semana]?"</div><div class="q-why">Parecer persona antes que vendedor. Con latinas que reciben llamadas de spam, ese primer segundo de humanidad cambia el tono de todo.</div></div></div>
+        <div class="q-item"><div class="q-num qn-c">2</div><div class="q-content"><div class="q-text">"Cuéntame un poco de ti antes de que yo te cuente nada — ¿a qué te dedicas ahora?"</div><div class="q-why">Abre la conversación en su terreno. Que hable de su vida antes de que hables del producto.</div></div></div>
+        <div class="q-item"><div class="q-num qn-c">3</div><div class="q-content"><div class="q-text">"¿Llevas mucho tiempo pensando en un cambio o esto fue algo más espontáneo?"</div><div class="q-why">Mide la madurez de la decisión. Un cambio pensado durante meses cierra más fácil que uno espontáneo.</div></div></div>
+        <div class="q-item"><div class="q-num qn-c">4</div><div class="q-content"><div class="q-text">"¿Qué es lo que más te llama la atención de este sector — qué fue lo que te enganchó?"</div><div class="q-why">Activa la emoción positiva desde el inicio. Que te cuente lo que le gusta antes de que aparezcan las objeciones.</div></div></div>
+        <div class="q-item"><div class="q-num qn-c">5</div><div class="q-content"><div class="q-text">"¿Tienes alguien cercano que trabaje en esto, o lo estás descubriendo tú sola?"</div><div class="q-why">Detecta referentes externos que pueden acelerar o frenar la decisión.</div></div></div>
+        <div class="expert-tip tip-c"><strong>Tip Cristian:</strong> los primeros 60 segundos son para que el lead sienta que eres una persona, no un vendedor. No menciones el producto hasta que ella haya hablado al menos una vez.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 2 -->
+<div class="phase" id="p2">
+  <div class="phase-hero ph2-hero">
+    <div class="phase-num">Fase 02</div>
+    <div class="phase-title">Descubrimiento del dolor</div>
+    <div class="phase-desc">Identificar el dolor real — no el declarado. Lo que el lead dice que quiere y lo que realmente le duele suelen ser cosas distintas.</div>
+    <div class="phase-meta">
+      <span class="phase-tag">⏱ 4-6 minutos</span>
+      <span class="phase-tag">Objetivo: encontrar el evento detonador</span>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-a">A</div>
+      <div class="expert-info"><div class="expert-name">Alfonso</div><div class="expert-style">Va al dolor emocional · usa el contraste · conecta situación actual con futuro temido</div></div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="expert-body open"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-a">1</div><div class="q-content"><div class="q-text">"¿Qué es lo que más te cansa de tu trabajo actual? No el sueldo — lo que te drena de verdad."</div><div class="q-why">Separa el dolor económico del emocional. El emocional cierra ventas. El económico genera dudas.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">2</div><div class="q-content"><div class="q-text">"¿Tú te ves haciendo esto mismo dentro de 5 años?"</div><div class="q-why">Proyectar el dolor hacia el futuro es más potente que hablar del presente. El lead visualiza su propio estancamiento.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">3</div><div class="q-content"><div class="q-text">"¿Qué es lo que ha cambiado ahora para que estés buscando esto — qué pasó?"</div><div class="q-why">Busca el evento detonador. Siempre hay uno. Ese evento es tu palanca más poderosa.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">4</div><div class="q-content"><div class="q-text">"¿Cómo afecta esto a tu vida fuera del trabajo — en casa, con tu familia?"</div><div class="q-why">Amplía el dolor más allá del trabajo. Si el estrés laboral afecta a su familia, el dolor es el doble de grande.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">5</div><div class="q-content"><div class="q-text">"¿Cuánto tiempo llevas queriendo cambiar esto?"</div><div class="q-why">Mide la cronicidad del dolor. Cuanto más tiempo lleva, más urgente es — y más fácil usar "ya has esperado suficiente".</div></div></div>
+      <div class="expert-tip tip-a"><strong>Tip Alfonso:</strong> cuando el lead te cuente su dolor, no pases al siguiente punto. Para. Pregunta más sobre ese mismo dolor. Cuanto más profundas, más se abre.</div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-j">J</div>
+      <div class="expert-info"><div class="expert-name">Jeremy Minner</div><div class="expert-style">Cuantifica el dolor · lo convierte en coste económico · hace que no actuar duela más</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-j">1</div><div class="q-content"><div class="q-text">"¿Cuánto estás ganando ahora mismo, en neto?"</div><div class="q-why">El número exacto hace el contraste con el salario post-formación mucho más potente. 1.200 vs 1.900 es concreto.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">2</div><div class="q-content"><div class="q-text">"¿En cuánto tiempo crees que podría subirte el sueldo en tu trabajo actual si no haces nada?"</div><div class="q-why">Fuerza al lead a reconocer que el statu quo no tiene salida. Que lo diga ella, no tú.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">3</div><div class="q-content"><div class="q-text">"¿Cuánto tiempo llevas en ese sueldo sin que haya subido?"</div><div class="q-why">Convierte el estancamiento en tiempo perdido. Cada año que llevas igual es un año que no recuperas.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">4</div><div class="q-content"><div class="q-text">"Si en dos años estás exactamente igual que ahora, ¿cómo te sentirías?"</div><div class="q-why">Proyecta el dolor hacia adelante. La respuesta emocional que da aquí es lo que usas en el cierre.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">5</div><div class="q-content"><div class="q-text">"¿Cuánto te está costando al mes no tener este título — en dinero, en energía, en lo que sea?"</div><div class="q-why">Hace que el coste de no actuar sea tangible. La formación cuesta 153€/mes. ¿Cuánto cuesta quedarse donde está?</div></div></div>
+      <div class="expert-tip tip-j"><strong>Tip Jeremy:</strong> cuando tengas el sueldo actual, haz el cálculo en voz alta. "1.900 - 1.200 = 700€/mes más. En un año son 8.400€. La formación cuesta 3.679€ en total." Que ella vea la matemática.</div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-c">C</div>
+      <div class="expert-info"><div class="expert-name">Cristian</div><div class="expert-style">Espejo emocional · valida sin juzgar · profundiza en el detonador personal</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-c">1</div><div class="q-content"><div class="q-text">"¿Hay algún momento concreto en el trabajo que digas, hasta aquí?"</div><div class="q-why">Busca el momento específico de quiebre. Ese momento concreto tiene más fuerza que el dolor genérico.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">2</div><div class="q-content"><div class="q-text">"¿Cómo llegas a casa después de un día difícil — qué sientes?"</div><div class="q-why">Lleva el dolor al plano físico y familiar. El agotamiento que describe es tu mejor argumento de cambio.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">3</div><div class="q-content"><div class="q-text">"¿Hay alguien en tu vida que te haya dicho que deberías cambiar de trabajo?"</div><div class="q-why">Si hay alguien cercano que lo ha dicho, ese aliado externo valida tu argumento.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">4</div><div class="q-content"><div class="q-text">"¿Qué es lo que más te da rabia de tu situación actual?"</div><div class="q-why">"Rabia" activa más emoción que "qué no te gusta". La rabia moviliza. El disgusto paraliza.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">5</div><div class="q-content"><div class="q-text">"Si pudieras cambiar una sola cosa de tu vida laboral ahora mismo, ¿qué sería?"</div><div class="q-why">Identifica la prioridad real del lead. Si dice "el sueldo", vendes ROI. Si dice "el trato", vendes entorno. Si dice "hacer lo que me gusta", vendes vocación.</div></div></div>
+      <div class="expert-tip tip-c"><strong>Tip Cristian:</strong> cuando el lead describe su dolor, repítelo con sus mismas palabras antes de hacer la siguiente pregunta. "O sea que lo que más te pesa es [X]..." Eso crea espejo y hace que se sienta completamente entendida.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- FASE 3 -->
+<div class="phase" id="p3">
+  <div class="phase-hero ph3-hero">
+    <div class="phase-num">Fase 03</div>
+    <div class="phase-title">Motivación y visión de futuro</div>
+    <div class="phase-desc">Construir la imagen del futuro que el lead quiere. Que ella se vea trabajando de lo que le gusta. Esa imagen es lo que cierra, no el producto.</div>
+    <div class="phase-meta">
+      <span class="phase-tag">⏱ 3-4 minutos</span>
+      <span class="phase-tag">Objetivo: que ella construya su propio argumento</span>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-a">A</div>
+      <div class="expert-info"><div class="expert-name">Alfonso</div><div class="expert-style">Construye el futuro deseado · ancla la visión · conecta con identidad</div></div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="expert-body open"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-a">1</div><div class="q-content"><div class="q-text">"¿Cómo te imaginas un lunes por la mañana dentro de dos años, cuando ya estés trabajando de esto?"</div><div class="q-why">La visualización concreta del futuro deseado es más poderosa que cualquier argumento lógico. Que ella lo vea.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">2</div><div class="q-content"><div class="q-text">"¿Qué significaría para ti — no solo económicamente, sino personalmente — conseguir este título?"</div><div class="q-why">Separa el beneficio económico del emocional. El emocional es el que mueve la aguja en el cierre.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">3</div><div class="q-content"><div class="q-text">"¿Tienes a alguien en mente a quien querrías demostrarle algo con este título?"</div><div class="q-why">Muchas latinas tienen una motivación de demostración — a su pareja, a su familia, a ellas mismas. Si la encuentras, es tu cierre más poderoso.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">4</div><div class="q-content"><div class="q-text">"¿Qué es lo primero que harías con ese primer sueldo de laboratorio — qué cambiarías?"</div><div class="q-why">Concreta el beneficio económico en algo tangible y deseado. Un viaje, ayudar a su familia, independizarse. Eso es más real que "ganarás más".</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">5</div><div class="q-content"><div class="q-text">"¿Crees que esto es algo que puedes hacer — que tienes lo que hace falta?"</div><div class="q-why">Activa la autoconfianza antes del cierre. Si dice sí, ya no puede decir "no soy capaz" como objeción.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-j">J</div>
+      <div class="expert-info"><div class="expert-name">Jeremy Minner</div><div class="expert-style">Cuantifica el futuro · ROI concreto · urgencia del coste de esperar</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-j">1</div><div class="q-content"><div class="q-text">"Si empiezas hoy y en 24 meses estás ganando 700€ más al mes, ¿qué cambia en tu vida?"</div><div class="q-why">Hace el ROI concreto y personal. No es "ganarás más" — es "¿qué harías con esos 700€ extra cada mes?"</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">2</div><div class="q-content"><div class="q-text">"¿Cuánto dinero habrás dejado de ganar si esperas un año más para empezar?"</div><div class="q-why">Convierte el retraso en coste económico real. Esperar un año puede costar 8.400€ en diferencia de sueldo.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">3</div><div class="q-content"><div class="q-text">"¿Tienes una fecha en mente en la que quieres estar trabajando de esto?"</div><div class="q-why">Poner fecha al objetivo crea urgencia real. Si dice "en dos años", la cuenta atrás empieza hoy.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">4</div><div class="q-content"><div class="q-text">"¿Qué tendría que pasar para que este sea el año en que lo haces, y no el siguiente?"</div><div class="q-why">Fuerza al lead a articular las condiciones del sí. Lo que diga es exactamente lo que tienes que resolver.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">5</div><div class="q-content"><div class="q-text">"Si no lo haces este año, ¿cuándo? ¿Tienes una fecha concreta o es un 'algún día'?"</div><div class="q-why">Expone la vaguedad del "algún día". Muy pocos leads pueden dar una fecha — y al no poder, reconocen que sin presión no lo harán.</div></div></div>
+      <div class="expert-tip tip-j"><strong>Tip Jeremy:</strong> cuando el lead no puede dar una fecha al "algún día", no lo ataques. Di: "La mayoría que me dicen 'algún día' llevan años diciéndolo. No digo que sea tu caso — solo quiero que lo tengas en cuenta."</div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-c">C</div>
+      <div class="expert-info"><div class="expert-name">Cristian</div><div class="expert-style">Conecta motivación con identidad · usa el entorno como palanca · activa el orgullo</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-c">1</div><div class="q-content"><div class="q-text">"¿Cómo se lo tomaría tu familia si les dijeras que vas a estudiar esto?"</div><div class="q-why">Con latinas el entorno familiar es determinante. Si la familia apoya, es un acelerador. Si no, es una objeción que hay que anticipar.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">2</div><div class="q-content"><div class="q-text">"¿Qué te diría la versión de ti de dentro de dos años si no lo hicieras ahora?"</div><div class="q-why">Proyecta el arrepentimiento futuro. Mucho más poderoso que proyectar el beneficio — el arrepentimiento duele más.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">3</div><div class="q-content"><div class="q-text">"¿Tienes a alguien que te apoye en esto — alguien que quiera que lo hagas?"</div><div class="q-why">Detecta aliados y detractores. Con latinas, la pareja o la madre pueden tumbar o acelerar la venta.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">4</div><div class="q-content"><div class="q-text">"¿Qué significaría para ti presentarte a tu familia diciendo 'tengo mi título'?"</div><div class="q-why">Activa el orgullo y el reconocimiento social. Para muchas latinas el título es un símbolo de logro más allá del dinero.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">5</div><div class="q-content"><div class="q-text">"¿De qué quieres que te recuerden en tu trabajo — como la que se quedó o como la que dio el paso?"</div><div class="q-why">Activa la identidad. Nadie quiere ser "la que se quedó". Toca el orgullo de forma directa pero sin agresividad.</div></div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- FASE 4 -->
+<div class="phase" id="p4">
+  <div class="phase-hero ph4-hero">
+    <div class="phase-num">Fase 04</div>
+    <div class="phase-title">Manejo de objeciones</div>
+    <div class="phase-desc">Sacar la objeción real — no la declarada. Con latinas la objeción declarada casi nunca es la real. Hay que excavar.</div>
+    <div class="phase-meta">
+      <span class="phase-tag">⏱ Según objeción — máx. 5 min por objeción</span>
+      <span class="phase-tag">Regla: valida antes de rebatir siempre</span>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-a">A</div>
+      <div class="expert-info"><div class="expert-name">Alfonso</div><div class="expert-style">Valida antes de rebatir · busca la objeción detrás de la objeción · no confronta</div></div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="expert-body open"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-a">1</div><div class="q-content"><div class="q-text">"Entiendo que necesitas pensarlo — ¿qué es exactamente lo que necesitas pensar?"</div><div class="q-why">Desmonta el "me lo pienso" obligando a articular la objeción real. Si no puede decirlo, no hay objeción real — solo miedo.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">2</div><div class="q-content"><div class="q-text">"Si el dinero no fuera un problema, ¿lo harías ahora mismo?"</div><div class="q-why">Aisla si la objeción es económica o de otra naturaleza. Si dice sí, la única objeción es el dinero y puedes trabajarla.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">3</div><div class="q-content"><div class="q-text">"¿Qué necesitaría cambiar para que esto tuviera sentido para ti ahora?"</div><div class="q-why">Le pides las condiciones del sí. Lo que diga es exactamente lo que tienes que resolver.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">4</div><div class="q-content"><div class="q-text">"¿Es una duda sobre el curso, sobre el dinero, o sobre si es el momento adecuado?"</div><div class="q-why">Categoriza la objeción. Cada tipo tiene una respuesta diferente.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">5</div><div class="q-content"><div class="q-text">"Si te garantizara que en 24 meses tienes trabajo, ¿qué te frenaría todavía?"</div><div class="q-why">Elimina la objeción de empleabilidad. Si aun así hay dudas, la objeción real es otra.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-j">J</div>
+      <div class="expert-info"><div class="expert-name">Jeremy Minner</div><div class="expert-style">Confronta el coste de la objeción · usa el tiempo como argumento · no acepta el "más tarde"</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-j">1</div><div class="q-content"><div class="q-text">"¿Cuánto te va a costar esperar seis meses más — en dinero y en tiempo?"</div><div class="q-why">Convierte el retraso en coste concreto. El "más tarde" tiene un precio.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">2</div><div class="q-content"><div class="q-text">"¿Esta objeción que tienes ahora va a desaparecer en seis meses, o va a seguir estando?"</div><div class="q-why">Confronta si la objeción es temporal o permanente. Si es permanente, no hay venta. Si es temporal, ¿por qué esperar?</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">3</div><div class="q-content"><div class="q-text">"¿Qué tiene que pasar en tu vida para que la situación sea perfecta para empezar?"</div><div class="q-why">Expone que el momento perfecto no existe. Nadie tiene la situación perfecta — siempre hay algo.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">4</div><div class="q-content"><div class="q-text">"Si te digo que hay una solución para eso que te preocupa, ¿estarías lista para avanzar?"</div><div class="q-why">Condiciona el sí antes de resolver la objeción. Si dice sí, resuelves y cierras.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">5</div><div class="q-content"><div class="q-text">"¿Cuántas veces te has dicho 'ahora no es el momento' en los últimos dos años?"</div><div class="q-why">Expone el patrón de postergación sin atacar. Que ella lo cuente — es mucho más potente que tú decírselo.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-c">C</div>
+      <div class="expert-info"><div class="expert-name">Cristian</div><div class="expert-style">Empatiza primero · baja la tensión · reencuadra la objeción como miedo normal</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-c">1</div><div class="q-content"><div class="q-text">"¿Es miedo a que no salga bien, o es que realmente no es el momento?"</div><div class="q-why">Distingue miedo de objeción real. El miedo se trabaja con seguridad. La objeción real se trabaja con argumentos.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">2</div><div class="q-content"><div class="q-text">"¿Qué sería lo peor que podría pasar si lo haces y no sale como esperas?"</div><div class="q-why">Saca el miedo a la luz. Cuando se verbaliza, casi siempre es menos catastrófico de lo que parecía.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">3</div><div class="q-content"><div class="q-text">"¿Hay alguien en tu vida que creas que te diría que no lo hagas — y por qué?"</div><div class="q-why">Detecta detractores externos antes de que aparezcan.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">4</div><div class="q-content"><div class="q-text">"¿Qué te daría más tranquilidad para tomar esta decisión?"</div><div class="q-why">Pregunta directa sobre qué necesita para sentirse segura. La respuesta es exactamente lo que tienes que darle.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">5</div><div class="q-content"><div class="q-text">"¿Es que no quieres hacerlo, o es que quieres hacerlo pero algo te da miedo?"</div><div class="q-why">Casi siempre es lo segundo. Y el miedo se puede trabajar; el no querer, no.</div></div></div>
+      <div class="expert-tip tip-c"><strong>Tip Cristian:</strong> antes de responder cualquier objeción, di siempre "entiendo perfectamente" y repite la objeción con sus palabras. Eso baja la tensión antes de trabajarla.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- FASE 5 -->
+<div class="phase" id="p5">
+  <div class="phase-hero ph5-hero">
+    <div class="phase-num">Fase 05</div>
+    <div class="phase-title">Cierre y compromiso</div>
+    <div class="phase-desc">Convertir el interés en una acción concreta antes de colgar. No necesariamente la matrícula — pero sí un paso real e irreversible.</div>
+    <div class="phase-meta">
+      <span class="phase-tag">⏱ Máx. 3-4 minutos</span>
+      <span class="phase-tag">Si necesitas más, algo falló antes</span>
+      <span class="phase-tag">Después del cierre: cállate</span>
+    </div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-a">A</div>
+      <div class="expert-info"><div class="expert-name">Alfonso</div><div class="expert-style">Cierre asuntivo · usa su propia decisión · no pide permiso para cerrar</div></div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="expert-body open"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-a">1</div><div class="q-content"><div class="q-text">"Por todo lo que me has contado hoy, creo que esto tiene mucho sentido para ti. ¿Qué necesitas para decirme que sí ahora?"</div><div class="q-why">No la presionas tú — la pones a ella a buscar el motivo del sí. Con latinas que no saben decir que no, funciona muy bien.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">2</div><div class="q-content"><div class="q-text">"Llevas [X tiempo] dándole vueltas a esto. ¿Cuánto más tiempo necesitas para saber que quieres hacerlo?"</div><div class="q-why">Usa su propia historia de postergación como argumento sin atacarla.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">3</div><div class="q-content"><div class="q-text">"Tú misma me has dicho que esto es un 9 de 10 para ti. ¿Qué le falta al 1 que queda?"</div><div class="q-why">Usa el número que ella misma dio. No puedes refutar tu propio 9/10.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">4</div><div class="q-content"><div class="q-text">"¿Tienes el DNI a mano? Así mientras hablamos voy abriendo el formulario."</div><div class="q-why">Cierre asuntivo puro. No preguntas si quiere — asumes que sí y das el siguiente paso lógico.</div></div></div>
+      <div class="q-item"><div class="q-num qn-a">5</div><div class="q-content"><div class="q-text">"Imagínate que estamos hablando dentro de dos años y ya estás trabajando. ¿Cuándo crees que tomaste la decisión — hoy o dentro de seis meses?"</div><div class="q-why">Proyecta el éxito futuro y lo ancla a la decisión de hoy.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-j">J</div>
+      <div class="expert-info"><div class="expert-name">Jeremy Minner</div><div class="expert-style">Cierre de consecuencias · urgencia real · no acepta ambigüedad</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-j">1</div><div class="q-content"><div class="q-text">"Hay dos caminos desde aquí: empiezas hoy y en dos años estás donde quieres, o esperas y seguimos con esta misma conversación el año que viene. ¿Cuál eliges?"</div><div class="q-why">Binario de consecuencias. No hay término medio — obliga a elegir.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">2</div><div class="q-content"><div class="q-text">"¿Qué es lo peor que puede pasar si empiezas hoy — y qué es lo peor que puede pasar si no empiezas?"</div><div class="q-why">Compara los dos riesgos. El riesgo de no actuar siempre es mayor que el de actuar.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">3</div><div class="q-content"><div class="q-text">"Si no es ahora, ¿cuándo exactamente? Dame una fecha."</div><div class="q-why">Elimina el "algún día". Nadie puede dar una fecha concreta — y al no poder, queda expuesto.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">4</div><div class="q-content"><div class="q-text">"¿Qué te diría tu yo de dentro de dos años si hoy no lo hicieras?"</div><div class="q-why">Proyecta el arrepentimiento. El arrepentimiento futuro duele más que el riesgo presente.</div></div></div>
+      <div class="q-item"><div class="q-num qn-j">5</div><div class="q-content"><div class="q-text">"Llevas toda esta llamada diciéndome por qué quieres hacerlo. ¿Qué necesitas para que el miedo no gane hoy?"</div><div class="q-why">Nombra el miedo directamente y lo convierte en el único obstáculo.</div></div></div>
+    </div></div>
+  </div>
+
+  <div class="expert-section">
+    <div class="expert-header" onclick="toggle(this)">
+      <div class="expert-avatar av-c">C</div>
+      <div class="expert-info"><div class="expert-name">Cristian</div><div class="expert-style">Cierre por validación · refuerza la identidad · hace que el sí sea coherente con quien es</div></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="expert-body"><div class="expert-body-inner">
+      <div class="q-item"><div class="q-num qn-c">1</div><div class="q-content"><div class="q-text">"Por cómo me has hablado hoy, no pareces una persona que deja las cosas a medias. ¿Me equivoco?"</div><div class="q-why">Activa la identidad. Nadie quiere ser "la que deja las cosas a medias".</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">2</div><div class="q-content"><div class="q-text">"¿Quieres que miremos juntos cómo encajar esto en tu situación actual — los 153€, la beca, el horario?"</div><div class="q-why">Cierre de colaboración. No le pides que decida sola — le ofreces resolverlo juntos. Baja la presión percibida.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">3</div><div class="q-content"><div class="q-text">"¿Qué te parece si damos un pequeño primer paso hoy — solo para reservar la plaza — y el resto lo vemos esta semana?"</div><div class="q-why">Reduce el tamaño del compromiso. Para leads con miedo, ese reencuadre cambia todo.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">4</div><div class="q-content"><div class="q-text">"Si no lo haces tú, ¿quién lo va a hacer por ti?"</div><div class="q-why">Activa la responsabilidad personal. Simple y directo.</div></div></div>
+      <div class="q-item"><div class="q-num qn-c">5</div><div class="q-content"><div class="q-text">"¿Qué necesitas escuchar de mí para irte de esta llamada con la decisión tomada?"</div><div class="q-why">La pregunta más directa de todas. Pones el poder en sus manos — que ella te diga qué necesita. Y tú se lo das.</div></div></div>
+      <div class="expert-tip tip-c"><strong>Regla de oro en cierre:</strong> después de cualquier frase de cierre, cállate. El silencio es tuyo. Quien habla primero pierde. Si hay pausa larga, no la rellenes — espera.</div>
+    </div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  Framework de Ventas FP · Alfonso · Cristian · Jeremy Minner · Adaptado a leads latinas en España
+</div>
+
+<script>
+  // ── NAV ──────────────────────────────────────────────
+  function show(id, btn) {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav').offsetTop - 10, behavior: 'smooth' });
+  }
+
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+  }
+
+  // ── STORAGE ──────────────────────────────────────────
+  function saveNote(key, val) {
+    try { localStorage.setItem('fp_' + key, val); } catch(e) {}
+  }
+  function loadNote(key) {
+    try { return localStorage.getItem('fp_' + key) || ''; } catch(e) { return ''; }
+  }
+
+  // ── AUTO-RESIZE TEXTAREA ─────────────────────────────
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  // ── ADD NOTE FIELD UNDER EACH QUESTION ───────────────
+  function addNoteFields() {
+    document.querySelectorAll('.q-item').forEach((item, i) => {
+      const phase = item.closest('.phase') ? item.closest('.phase').id : 'x';
+      const expert = item.closest('.expert-section');
+      const expertName = expert ? expert.querySelector('.expert-name').textContent.trim().replace(/\s/g,'_') : 'x';
+      const key = `note_${phase}_${expertName}_${i}`;
+
+      const ta = document.createElement('textarea');
+      ta.className = 'q-note';
+      ta.placeholder = 'Respuesta del lead...';
+      ta.rows = 1;
+      ta.value = loadNote(key);
+      if (ta.value) setTimeout(() => autoResize(ta), 0);
+
+      ta.addEventListener('input', () => {
+        autoResize(ta);
+        saveNote(key, ta.value);
+      });
+
+      // append inside q-content
+      const content = item.querySelector('.q-content');
+      if (content) content.appendChild(ta);
+    });
+  }
+
+  // ── CONCLUSION CONFIGS ───────────────────────────────
+  const conclusions = {
+    p1: {
+      title: 'Conclusiones de Apertura',
+      sub: 'Anota qué encontraste antes de pasar al Dolor',
+      placeholder: 'Ej: Lleva 2 años pensándolo. Pareja que no sabe. Lead activo...',
+      chips: ['Lead caliente 🔥', 'Lead tibio', 'Lead frío ❄️', 'Decide sola', 'Lo habla con alguien', 'Tiene referente cercano', 'Solo vio el anuncio ayer'],
+      next: 'Siguiente fase: Dolor → Pregunta qué ha cambiado ahora y qué la drena de verdad',
+      aiContext: 'apertura de la llamada — primer contacto, permiso para hablar, temperatura del lead'
+    },
+    p2: {
+      title: 'Conclusiones de Dolor',
+      sub: 'El dolor real que encontraste — úsalo en el cierre',
+      placeholder: 'Ej: Quemada con clientes. Lleva 3 años igual. Evento detonador...',
+      chips: ['Dolor económico', 'Dolor emocional', 'Quemada en trabajo', 'Inestabilidad laboral', 'No crece el sueldo', 'Problema familiar', 'Detonador claro'],
+      next: 'Siguiente fase: Motivación → Conecta su dolor con la visión de futuro que quiere',
+      aiContext: 'descubrimiento del dolor — qué le duele de su situación actual, cuánto tiempo lleva así, evento detonador'
+    },
+    p3: {
+      title: 'Conclusiones de Motivación',
+      sub: 'Su imagen de futuro — el argumento de cierre más poderoso',
+      placeholder: 'Ej: Quiere hospital público cerca de casa. Motivación de demostración...',
+      chips: ['Motivación económica', 'Motivación vocacional', 'Quiere demostrar algo', 'Tiene fecha clara', 'Algún día vago', 'Familia apoya', 'Familia no sabe'],
+      next: 'Siguiente fase: Objeciones → Prepárate para las objeciones que intuyes',
+      aiContext: 'motivación y visión de futuro — qué quiere conseguir, para quién, en qué plazo'
+    },
+    p4: {
+      title: 'Conclusiones de Objeciones',
+      sub: 'Objeciones reales vs. declaradas — y cómo las resolviste',
+      placeholder: 'Ej: Objeción declarada = "me lo pienso". Real = miedo al online...',
+      chips: ['Objeción de dinero', 'Objeción de tiempo', 'Miedo al online', 'Miedo a no rendir', 'Quiere hablar con pareja', 'Momento no adecuado', 'Objeción resuelta ✓'],
+      next: 'Siguiente fase: Cierre → Con las objeciones resueltas, ve directo al asuntivo. Pide el DNI.',
+      aiContext: 'manejo de objeciones — qué frena al lead, objeciones declaradas vs reales, cómo resolverlas'
+    },
+    p5: {
+      title: 'Conclusiones de Cierre',
+      sub: 'Estado final de la llamada y siguiente paso',
+      placeholder: 'Ej: Dijo sí. Datos recogidos. SMS enviado. Riesgo: pareja esta noche...',
+      chips: ['Cerrada ✅', 'Cita para mañana', 'Enviar info y seguir', 'Se lo piensa', 'Objeción sin resolver', "Buyer's remorse riesgo", 'WhatsApp hoy antes 20h'],
+      next: '¡Llamada terminada! Anota el siguiente paso concreto y actúa antes de que enfríe',
+      aiContext: 'cierre de la llamada — resultado final, compromisos adquiridos, riesgos post-llamada, siguiente paso'
+    }
+  };
+
+  // ── COLLECT ALL NOTES FOR A PHASE ────────────────────
+  function collectPhaseNotes(phaseId) {
+    const phase = document.getElementById(phaseId);
+    if (!phase) return '';
+    const lines = [];
+    phase.querySelectorAll('.expert-section').forEach(section => {
+      const expertName = section.querySelector('.expert-name')?.textContent.trim() || '';
+      section.querySelectorAll('.q-item').forEach(item => {
+        const qText = item.querySelector('.q-text')?.textContent.trim() || '';
+        const note = item.querySelector('.q-note')?.value.trim() || '';
+        if (note) lines.push('[' + expertName + '] Pregunta: "' + qText + '"\nRespuesta: ' + note);
+      });
+    });
+    const concTa = document.getElementById('conc_' + phaseId);
+    if (concTa?.value.trim()) lines.push('Notas adicionales: ' + concTa.value.trim());
+    return lines.join('\n\n');
+  }
+
+  // ── AI SUMMARY ────────────────────────────────────────
+  async function generateSummary(phaseId) {
+    const cfg = conclusions[phaseId];
+    const notes = collectPhaseNotes(phaseId);
+    if (!notes.trim()) {
+      alert('Escribe al menos una respuesta del lead antes de generar el resumen.');
+      return;
+    }
+    const btn = document.getElementById('ai-btn-' + phaseId);
+    const box = document.getElementById('ai-box-' + phaseId);
+    const content = document.getElementById('ai-content-' + phaseId);
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Analizando...';
+
+    const systemPrompt = `Eres el mejor analista de ventas consultivas del mundo, especializado en venta de Formación Profesional en España a leads latinas. Analizas notas de vendedores sobre llamadas y generas resúmenes accionables en español.
+
+Tu resumen debe tener exactamente este formato (sin bullets, en párrafos):
+
+QUIÉN ES: Una frase describiendo a esta persona y su situación vital real.
+SU DOLOR: Una frase sobre lo que realmente le duele o le mueve.
+PUNTO DE ATENCIÓN: El riesgo o señal más importante que el vendedor debe tener en cuenta.
+SIGUIENTE PASO: Una recomendación concreta y específica para avanzar con este lead.
+
+Máximo 100 palabras en total. Directo, sin adornos, como si se lo dijeras a un colega vendedor entre llamadas.`;
+
+    const userPrompt = 'Notas de la fase de ' + cfg.aiContext + ':
+
+' + notes + '
+
+Genera el resumen.';
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 300,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
+      if (!res.ok) throw new Error('API ' + res.status);
+      const data = await res.json();
+      const text = data.content?.map(c => c.type === 'text' ? c.text : '').join('') || 'Sin respuesta.';
+      content.textContent = text;
+      box.classList.add('show');
+      try { localStorage.setItem('fp_ai_' + phaseId, text); } catch(e) {}
+    } catch(err) {
+      content.textContent = 'No se pudo generar el resumen. Comprueba que estás conectado a internet.';
+      box.classList.add('show');
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<span class="btn-icon">✦</span> Regenerar resumen';
+  }
+
+  // ── ADD CONCLUSION BLOCKS ─────────────────────────────
+  function addConclusionBlocks() {
+    Object.entries(conclusions).forEach(([phaseId, cfg]) => {
+      const phase = document.getElementById(phaseId);
+      if (!phase) return;
+      const key = 'conclusion_' + phaseId;
+      let savedSummary = '';
+      try { savedSummary = localStorage.getItem('fp_ai_' + phaseId) || ''; } catch(e) {}
+
+      const block = document.createElement('div');
+      block.className = 'phase-conclusion';
+
+      const chipsHTML = cfg.chips.map(c => {
+        const safe = c.replace(/'/g, "\'");
+        return '<button class="chip" onclick="insertChip('conc_' + phaseId + '','' + safe + '','' + key + '')">' + c + '</button>';
+      }).join('');
+
+      block.innerHTML =
+        '<div class="conclusion-header">' +
+          '<div class="conclusion-icon">✍️</div>' +
+          '<div>' +
+            '<div class="conclusion-title">' + cfg.title + '</div>' +
+            '<div class="conclusion-sub">' + cfg.sub + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="conclusion-body">' +
+          '<textarea class="conclusion-textarea" placeholder="' + cfg.placeholder + '" id="conc_' + phaseId + '"></textarea>' +
+          '<div class="conclusion-actions">' + chipsHTML +
+            '<button class="btn-clear" onclick="clearConclusion('conc_' + phaseId + '','' + key + '','' + phaseId + '')">Borrar todo</button>' +
+          '</div>' +
+          '<div class="next-phase-hint" id="hint_' + phaseId + '"><span>→</span> <span>' + cfg.next + '</span></div>' +
+          '<button class="ai-summary-btn" id="ai-btn-' + phaseId + '" onclick="generateSummary('' + phaseId + '')">' +
+            '<span class="btn-icon">✦</span> Generar resumen IA de este lead' +
+          '</button>' +
+          '<div class="ai-summary-box' + (savedSummary ? ' show' : '') + '" id="ai-box-' + phaseId + '">' +
+            '<div class="ai-summary-header">✦ &nbsp;Análisis del lead</div>' +
+            '<div class="ai-summary-content" id="ai-content-' + phaseId + '">' + savedSummary + '</div>' +
+          '</div>' +
+        '</div>';
+
+      phase.appendChild(block);
+
+      const ta = block.querySelector('textarea');
+      let saved = '';
+      try { saved = localStorage.getItem('fp_' + key) || ''; } catch(e) {}
+      ta.value = saved;
+      if (ta.value) { setTimeout(() => autoResize(ta), 0); document.getElementById('hint_' + phaseId)?.classList.add('show'); }
+      ta.addEventListener('input', () => {
+        autoResize(ta);
+        try { localStorage.setItem('fp_' + key, ta.value); } catch(e) {}
+        const hint = document.getElementById('hint_' + phaseId);
+        if (hint) hint.classList.toggle('show', ta.value.trim().length > 0);
+      });
+    });
+  }
+
+  function insertChip(taId, text, key) {
+    const ta = document.getElementById(taId);
+    if (!ta) return;
+    const sep = ta.value.trim() ? (ta.value.endsWith('\n') ? '' : '\n') : '';
+    ta.value += sep + '· ' + text + ' ';
+    autoResize(ta);
+    try { localStorage.setItem('fp_' + key, ta.value); } catch(e) {}
+    ta.focus();
+    const hint = document.getElementById('hint_' + taId.replace('conc_',''));
+    if (hint) hint.classList.add('show');
+  }
+
+  function clearConclusion(taId, key, phaseId) {
+    const ta = document.getElementById(taId);
+    if (!ta) return;
+    if (!ta.value.trim() || confirm('¿Borrar las notas y el resumen de esta fase?')) {
+      ta.value = ''; autoResize(ta);
+      try { localStorage.removeItem('fp_' + key); localStorage.removeItem('fp_ai_' + phaseId); } catch(e) {}
+      const hint = document.getElementById('hint_' + taId.replace('conc_',''));
+      if (hint) hint.classList.remove('show');
+      const box = document.getElementById('ai-box-' + phaseId);
+      if (box) box.classList.remove('show');
+      const content = document.getElementById('ai-content-' + phaseId);
+      if (content) content.textContent = '';
+      const btn = document.getElementById('ai-btn-' + phaseId);
+      if (btn) btn.innerHTML = '<span class="btn-icon">✦</span> Generar resumen IA de este lead';
+    }
+  }
+
+  // ── INIT ─────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    addNoteFields();
+    addConclusionBlocks();
+  });
+</script>
